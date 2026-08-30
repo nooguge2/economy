@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 재테크 습관은? | 자가진단 워크시트</title>
+<style>
+:root{
+  --green:#7f9b82;
+  --green-dark:#58725d;
+  --green-light:#edf4ed;
+  --cream:#faf7ef;
+  --paper:#fffdf9;
+  --rose:#d6aaa4;
+  --text:#3f4943;
+  --muted:#727e76;
+  --line:#dfe3dc;
+  --shadow:0 18px 50px rgba(67,79,69,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--text);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:
+    radial-gradient(circle at 8% 12%,rgba(214,170,164,.16),transparent 170px),
+    radial-gradient(circle at 93% 7%,rgba(127,155,130,.16),transparent 220px),
+    linear-gradient(135deg,#f5efe4,#fbf9f3 48%,#edf3eb);
+  min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+  background-image:radial-gradient(#718078 .55px,transparent .55px);
+  background-size:10px 10px;
+}
+.container{width:min(1080px,94%);margin:auto;padding:38px 0 70px}
+.paper{
+  background:rgba(255,253,249,.97);
+  border:1px solid rgba(127,155,130,.3);
+  border-radius:30px;box-shadow:var(--shadow);overflow:hidden;
+  position:relative;
+}
+.paper:after{
+  content:"";position:absolute;inset:13px;
+  border:1px dashed rgba(127,155,130,.18);
+  border-radius:21px;pointer-events:none;
+}
+header{
+  position:relative;z-index:1;text-align:center;
+  padding:46px 25px 34px;
+  background:linear-gradient(#edf4ed,#fffdf9);
+}
+.label{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 20px;border:1.5px solid var(--rose);
+  border-radius:999px;background:#fffaf7;color:#755f59;
+  font-weight:800;font-size:13px;
+}
+.label:before,.label:after{content:"♡";color:var(--rose)}
+h1{margin:20px 0 10px;font-size:clamp(28px,4vw,43px);letter-spacing:-.06em}
+.intro{max-width:780px;margin:auto;line-height:1.8;color:#69756e;font-size:15px}
+.notice{
+  max-width:800px;margin:21px auto 0;padding:14px 18px;text-align:left;
+  background:rgba(255,255,255,.72);border:1px solid var(--line);
+  border-radius:15px;line-height:1.7;font-size:13px;
+}
+.sticky{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:15px;
+  padding:13px 28px;background:rgba(255,253,249,.94);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+}
+.progress{flex:1;display:flex;align-items:center;gap:12px}
+.progress-text{font-size:13px;font-weight:900;white-space:nowrap}
+.bar{height:8px;flex:1;background:#e7ece5;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--green-dark);transition:.25s}
+.btn{
+  border:0;border-radius:11px;padding:10px 14px;cursor:pointer;
+  font:inherit;font-weight:800;
+}
+.btn.primary{background:var(--green-dark);color:white}
+.btn.secondary{background:#edf2ec;color:#506454}
+main{position:relative;z-index:1;padding:30px 35px 45px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+.section-title h2{margin:0;font-size:21px;letter-spacing:-.03em}
+.section-title p{margin:0;color:#78827c;font-size:12px}
+.questions{display:grid;gap:14px}
+.question{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:20px 20px 17px;transition:.18s;
+}
+.question:hover{border-color:#c3d0c4;box-shadow:0 8px 22px rgba(75,91,79,.06)}
+.question.answered{background:#fbfdf9;border-color:#cbd9cc}
+.qtop{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px}
+.number{
+  flex:0 0 34px;height:34px;border-radius:50%;
+  background:var(--green-light);color:var(--green-dark);
+  display:grid;place-items:center;font-size:13px;font-weight:900;
+}
+.qtext{font-size:15px;font-weight:800;line-height:1.65;letter-spacing:-.02em;padding-top:4px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{
+  display:flex;align-items:center;justify-content:center;
+  min-height:54px;padding:8px 7px;border:1px solid #d9ded8;
+  border-radius:12px;background:#fafbf9;color:#68736c;
+  text-align:center;font-size:13px;line-height:1.35;cursor:pointer;
+  transition:.15s;
+}
+.choice label:hover{border-color:#aabbaa;background:#f4f8f3}
+.choice input:checked+label{
+  border-color:var(--green-dark);background:var(--green-light);
+  color:var(--green-dark);font-weight:900;
+  box-shadow:inset 0 0 0 1px var(--green-dark);
+}
+.bottom-actions{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.result{
+  display:none;margin-top:24px;padding:24px;border-radius:20px;
+  background:linear-gradient(135deg,#edf4ed,#fff9f3);
+  border:1px solid #d5dfd4;
+}
+.result.show{display:block}
+.result h3{margin:0 0 8px;font-size:20px}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.score{
+  background:white;border:1px solid var(--line);border-radius:14px;
+  padding:15px;text-align:center;
+}
+.score small{display:block;color:#7a857e}
+.score strong{display:block;margin-top:4px;font-size:25px;color:var(--green-dark)}
+.interpretation{
+  margin-top:16px;padding:15px;background:rgba(255,255,255,.72);
+  border-radius:13px;line-height:1.7;font-size:13px;
+}
+footer{
+  position:relative;z-index:1;padding:0 35px 30px;color:#818a84;
+  font-size:11px;display:flex;justify-content:space-between;gap:15px;
+}
+@media(max-width:700px){
+  .container{width:100%;padding:0}
+  .paper{border-radius:0;border-left:0;border-right:0}
+  header{padding:35px 18px 27px}
+  .sticky{padding:11px 14px}
+  main{padding:23px 14px 35px}
+  .section-title{display:block}
+  .section-title p{margin-top:5px}
+  .choices{grid-template-columns:repeat(2,1fr)}
+  .choice label{min-height:50px}
+  .scores{grid-template-columns:1fr}
+  footer{padding:0 18px 25px;display:block}
+  footer span{display:block;margin-top:5px}
+  .sticky .btn{padding:9px 10px;font-size:12px}
+}
+@media print{
+  body{background:#fff}
+  .sticky{display:none}
+  .container{width:100%;padding:0}
+  .paper{border:0;box-shadow:none}
+  .paper:after{display:none}
+  header{padding:20px}
+  .question{break-inside:avoid;box-shadow:none}
+  .bottom-actions,.result{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="paper">
+<header>
+  <div class="label">재테크 자가진단 워크시트</div>
+  <h1>나의 재테크 습관은?</h1>
+  <p class="intro">
+    아래 문항을 읽고 각 항목별로 해당하는 란에 체크해 주세요.<br>
+    체크한 결과를 바탕으로 평소에 자신이 얼마나 재테크 습관이 있는지 확인해 보세요.
+  </p>
+  <div class="notice">
+    <strong>응답 방법</strong> · 각 문항은 객관식입니다.
+    현재 자신의 생각이나 행동에 가장 가까운 답 하나를 선택하세요.
+    정답과 오답은 없습니다.
+  </div>
+</header>
+
+<div class="sticky">
+  <div class="progress">
+    <span class="progress-text" id="progressText">0 / 28</span>
+    <div class="bar"><span id="progressBar"></span></div>
+  </div>
+  <button class="btn secondary" onclick="resetSurvey()">초기화</button>
+  <button class="btn primary" onclick="checkSurvey()">제출</button>
+</div>
+
+<main>
+  <div class="section-title">
+    <h2>문항에 답해 주세요</h2>
+    <p>각 문항당 하나의 응답을 선택합니다.</p>
+  </div>
+
+  <div class="questions" id="questions"></div>
+
+  <div class="bottom-actions">
+    <button class="btn primary" onclick="checkSurvey()">응답 결과 확인</button>
+  </div>
+
+  <div class="result" id="result">
+    <h3>응답이 완료되었습니다.</h3>
+    <div>모든 문항에 응답했습니다. 아래 결과는 자기점검용 합산 점수입니다.</div>
+    <div class="scores">
+      <div class="score"><small>총점</small><strong id="totalScore">-</strong></div>
+      <div class="score"><small>평균</small><strong id="averageScore">-</strong></div>
+      <div class="score"><small>응답 문항</small><strong id="answerCount">-</strong></div>
+    </div>
+    <div class="interpretation" id="interpretation"></div>
+  </div>
+</main>
+
+<footer>
+  <span>나의 재테크 습관 자가진단 · 온라인 워크시트</span>
+  <span>※ 점수는 자기점검을 위한 참고용입니다.</span>
+</footer>
+</div>
+</div>
+
+<script>
+const items = [
+"재테크에 관심을 가지고 있다.",
+"금융권에서 처음으로 출시하는 상품에 관심을 갖는 편이다.",
+"주변 사람들이 내가 재테크에 관심이 많다는 걸 안다.",
+"주변 사람들이 싸고 좋은 물건이 나오면 나에게 알려준다.",
+"밥 먹고 난 후 각자 지불하는 것에 익숙한 편이다.",
+"돈이 생기면 어디에 먼저 써야 할지 항상 먼저 생각한다.",
+"소비성 지출보다는 저축이나 투자를 먼저 생각한다.",
+"빚이 있는 상태에서 저축하는 것은 맞지 않는다고 생각한다.",
+"길거리를 걷다가 부동산 중개소의 매물정보를 유심히 살펴보곤 한다.",
+"벼룩시장 등 생활정보지를 간혹 본다.",
+"재테크 관련 책을 틈틈이 읽는다.",
+"주변의 재테크에 밝은 사람을 알고 있다.",
+"경제신문이나 잡지를 정기구독하고 있다.",
+"재테크 정보나 금융상담 정보를 어디에서 찾아야 할지 알고 있다.",
+"TV나 신문에서 좋다는 상품에 일단 의심하는 편이다.",
+"홈쇼핑 TV를 보더라도 상품 주문을 잘 하지 않는다.",
+"금융상품에 가입할 때 유의점을 잘 챙긴다.",
+"투자에 대한 책임은 나에게 있다고 생각한다.",
+"아무리 좋은 주식종목도 가진 돈을 모두 투자하지는 않는다.",
+"주변에서 권한다고 곧바로 투자하지 않는다.",
+"일단 가입한 상품은 만기를 꼭 채우려고 노력한다.",
+"단시간 내에 대박을 낼 수는 없다고 생각한다.",
+"로또나 복권을 사지 않는다.",
+"자기계발을 위해 시간과 돈을 투자한다.",
+"부업이나 파트타임 일을 하고 있다.",
+"월급 외에 배당이나 이자 소득이 있다.",
+"나 이외에 가족들의 수입이 생활에 보탬이 되고 있다.",
+"생각지 못한 돈이 생기면 일정한 원칙에 따라 관리한다."
+];
+
+const choices = [
+  ["아주 그렇다",4],
+  ["그런 편이다",3],
+  ["그렇지 않다",2],
+  ["전혀 그렇지 않다",1]
+];
+
+const list = document.getElementById("questions");
+
+items.forEach((text,index)=>{
+  const card=document.createElement("article");
+  card.className="question";
+  card.id=`qcard-${index+1}`;
+
+  card.innerHTML=`
+    <div class="qtop">
+      <div class="number">${index+1}</div>
+      <div class="qtext">${text}</div>
+    </div>
+    <div class="choices">
+      ${choices.map(([label,value])=>`
+        <div class="choice">
+          <input id="q${index+1}-${value}" type="radio"
+                 name="q${index+1}" value="${value}">
+          <label for="q${index+1}-${value}">
+            ${label}<br><small>(${value}점)</small>
+          </label>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  list.appendChild(card);
+});
+
+document.addEventListener("change",updateProgress);
+
+function updateProgress(){
+  const answered=document.querySelectorAll('input[type="radio"]:checked').length;
+  document.getElementById("progressText").textContent=`${answered} / ${items.length}`;
+  document.getElementById("progressBar").style.width=`${answered/items.length*100}%`;
+
+  items.forEach((_,i)=>{
+    document.getElementById(`qcard-${i+1}`)
+      .classList.toggle("answered",
+        !!document.querySelector(`input[name="q${i+1}"]:checked`));
+  });
+}
+
+function checkSurvey(){
+  const missing=[];
+  items.forEach((_,i)=>{
+    if(!document.querySelector(`input[name="q${i+1}"]:checked`))
+      missing.push(i+1);
+  });
+
+  if(missing.length){
+    alert(`아직 응답하지 않은 문항이 ${missing.length}개 있습니다.\\n문항 번호: ${missing.join(", ")}`);
+    document.getElementById(`qcard-${missing[0]}`)
+      .scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+
+  const values=[...document.querySelectorAll('input[type="radio"]:checked')]
+    .map(input=>Number(input.value));
+  const total=values.reduce((a,b)=>a+b,0);
+  const average=total/items.length;
+
+  document.getElementById("totalScore").textContent=total;
+  document.getElementById("averageScore").textContent=average.toFixed(2);
+  document.getElementById("answerCount").textContent=`${values.length} / ${items.length}`;
+
+  let message="";
+  if(total>=90){
+    message="재테크에 대한 관심과 실천 성향이 매우 높은 편입니다. 다만 새로운 금융상품을 선택할 때에는 충분히 비교하고 위험도와 조건을 확인하는 습관을 함께 유지해 보세요.";
+  }else if(total>=70){
+    message="재테크에 관심이 있고 비교적 적극적인 편입니다. 자신의 투자 원칙을 꾸준히 유지하면서 장기적인 계획을 세워보세요.";
+  }else if(total>=50){
+    message="재테크에 대한 관심과 실천이 보통 수준으로 나타납니다. 지출관리, 저축, 금융정보 확인 등 작은 습관부터 꾸준히 만들어 보세요.";
+  }else{
+    message="현재는 재테크에 적극적으로 관심을 두는 편은 아닐 수 있습니다. 자신의 재무상황을 점검하고 기본적인 금융정보와 지출관리부터 천천히 익혀보는 것이 좋습니다.";
+  }
+  document.getElementById("interpretation").textContent=message;
+
+  document.getElementById("result").classList.add("show");
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetSurvey(){
+  if(!confirm("선택한 모든 응답을 초기화할까요?")) return;
+  document.querySelectorAll('input[type="radio"]')
+    .forEach(input=>input.checked=false);
+  document.getElementById("result").classList.remove("show");
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+updateProgress();
+</script>
+</body>
+</html>
